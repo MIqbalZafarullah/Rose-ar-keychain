@@ -21,51 +21,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <!-- App Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- App Stylesheets -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/loading.css">
+    <link rel="stylesheet" href="assets/css/ui.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
   </head>
 
   <body>
-
-    <!-- ══ LOADING SCREEN ══ -->
-    <div id="loading-screen">
-      <div class="loading-logo">🌹</div>
-      <div class="loading-title">Rosé AR Keychain</div>
-      <div class="loading-subtitle">Memuat pengalaman AR...</div>
-      <div class="loading-bar-wrap">
-        <div class="loading-bar" id="loading-bar"></div>
-      </div>
-    </div>
-
-    <!-- ══ CAMERA ERROR SCREEN ══ -->
-    <div id="camera-error">
-      <div class="err-icon">📷</div>
-      <h2>Kamera Tidak Bisa Diakses</h2>
-      <p>
-        Pastikan kamu <strong>mengizinkan akses kamera</strong> di browser,
-        dan halaman ini dibuka via <strong>HTTPS</strong> atau <strong>localhost</strong>.
-      </p>
-      <button class="retry-btn" onclick="location.reload()">🔄 Coba Lagi</button>
-    </div>
-
-    <!-- ══ MARKER HINT (pojok kiri atas) ══ -->
-    <div id="marker-hint">🖼️ Tunjukkan marker ke kamera</div>
-
-    <!-- ══ INSTRUCTION BADGE (bawah) ══ -->
-    <div id="ar-instruction">
-      <span class="dot"></span>
-      ✨ Arahkan kamera ke marker Rosé
-    </div>
-
-    <!-- ══ MUSIC STATUS BADGE (pojok kanan atas) ══ -->
-    <div id="music-status">
-      <div class="music-bars">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      NUMBER ONE GIRL ♪
-    </div>
 
     <!-- ══ A-FRAME AR SCENE ══ -->
     <a-scene
@@ -136,8 +99,12 @@
       <a-entity camera></a-entity>
     </a-scene>
 
-    <!-- App Logic -->
-    <script src="assets/js/app.js" defer></script>
+    <!--
+      Partials Loader:
+      1. Fetch partials/overlays.html → inject UI overlay divs sebelum <a-scene>
+      2. Load app scripts berurutan: dom.js → loader.js → ar.js
+    -->
+    <script src="assets/js/partials.js"></script>
 
   </body>
 </html>
