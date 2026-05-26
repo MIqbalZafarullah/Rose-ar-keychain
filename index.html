@@ -70,30 +70,28 @@
     <!-- ══ A-FRAME AR SCENE ══ -->
     <a-scene
       embedded
-      arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;"
-      renderer="logarithmicDepthBuffer: true; antialias: true; colorManagement: true; physicallyCorrectLights: true;"
+      arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono; patternRatio: 0.75;"
+      renderer="logarithmicDepthBuffer: true; antialias: true; colorManagement: true;"
       vr-mode-ui="enabled: false"
       loading-screen="enabled: false"
     >
 
-      <!-- Assets (preload) -->
-      <a-assets timeout="30000">
-        <img   id="rose-img"  src="rose.jpg"             crossorigin="anonymous">
-        <audio id="bg-music"  src="number-one-girl.mp3"  preload="auto" crossorigin="anonymous"></audio>
+      <!-- Assets: audio di-load lazy (preload none) agar tidak block loading scene -->
+      <a-assets timeout="10000">
+        <img   id="rose-img"  src="rose.jpg"            crossorigin="anonymous">
+        <audio id="bg-music"  src="number-one-girl.mp3" preload="none"></audio>
       </a-assets>
 
-      <!-- Marker -->
+      <!-- Marker: patternRatio 0.75 lebih toleran untuk scan dari layar digital -->
       <a-marker
         type="pattern"
         url="marker-rose.patt"
         id="rose-marker"
         smooth="true"
-        smoothCount="5"
+        smoothCount="10"
         smoothTolerance="0.01"
-        smoothThreshold="2"
-        raycaster="objects: .clickable"
+        smoothThreshold="5"
         emitevents="true"
-        cursor="fuse: false; rayOrigin: mouse"
       >
 
         <!-- Gambar Rosé -->
