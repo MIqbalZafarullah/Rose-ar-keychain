@@ -1,18 +1,9 @@
-/* ═══════════════════════════════════════════
-   ROSÉ AR KEYCHAIN — Loading & Camera Check
-   ═══════════════════════════════════════════ */
-
-// ══════════════════════════════════════════════
-// LOADING PROGRESS
-// ══════════════════════════════════════════════
 const loadInterval = setInterval(() => {
   state.loadProgress += Math.random() * 15;
   if (state.loadProgress > 90) state.loadProgress = 90;
   DOM.loadingBar.style.width = state.loadProgress + '%';
 }, 350);
 
-// Guard: cek apakah scene sudah loaded sebelum listener terpasang
-// (bisa terjadi karena fetch() partials bersifat async)
 function onSceneLoaded() {
   clearInterval(loadInterval);
   DOM.loadingBar.style.width = '100%';

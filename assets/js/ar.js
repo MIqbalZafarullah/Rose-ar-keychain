@@ -30,6 +30,11 @@ DOM.marker.addEventListener('markerFound', () => {
   DOM.markerHint.classList.add('hidden');
   setInstruction('🌹 Rosé terdeteksi! Tap layar untuk musik', 'detected');
 
+  // Putar video secara otomatis (biasanya diizinkan browser karena muted)
+  if (DOM.video) {
+    DOM.video.play().catch(e => console.warn('[AR] Auto-play video dicegah:', e));
+  }
+
   window.addEventListener('click',      playSong, { once: true });
   window.addEventListener('touchstart', playSong, { once: true });
 });
@@ -38,6 +43,11 @@ DOM.marker.addEventListener('markerLost', () => {
   state.markerVisible = false;
   DOM.markerHint.classList.remove('hidden');
   setInstruction('✨ Arahkan kamera ke marker Rosé');
+
+  // Pause video
+  if (DOM.video) {
+    DOM.video.pause();
+  }
 
   window.removeEventListener('click',      playSong);
   window.removeEventListener('touchstart', playSong);

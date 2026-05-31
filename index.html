@@ -6,7 +6,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#1a0010">
+    <meta name="theme-color" content="#000000">
     <meta name="description" content="Rosé AR Keychain – Scan marker dan nikmati pengalaman AR interaktif bersama Rosé BLACKPINK.">
 
     <title>Rosé AR Keychain ✨</title>
@@ -41,7 +41,8 @@
 
       <!-- Assets: audio di-load lazy (preload none) agar tidak block loading scene -->
       <a-assets timeout="10000">
-        <img   id="rose-img"  src="rose.jpg"            crossorigin="anonymous">
+        <!-- Tambahkan file video Anda dengan nama rose.mp4 di dalam folder project ini -->
+        <video id="rose-vid"  src="rose.mp4" crossorigin="anonymous" loop="true" playsinline webkit-playsinline muted></video>
         <audio id="bg-music"  src="number-one-girl.mp3" preload="none"></audio>
       </a-assets>
 
@@ -57,9 +58,9 @@
         emitevents="true"
       >
 
-        <!-- Gambar Rosé -->
-        <a-image
-          src="#rose-img"
+        <!-- Video Rosé -->
+        <a-video
+          src="#rose-vid"
           position="0 0.7 0"
           rotation="-90 0 0"
           scale="1.2 1.5 1"
@@ -67,11 +68,11 @@
                               dur: 500; easing: easeOutBack; startEvents: markerFound"
           animation__vanish="property: scale; to: 0.01 0.01 0.01;
                               dur: 300; easing: easeInBack; startEvents: markerLost">
-        </a-image>
+        </a-video>
 
         <!-- Lingkaran glow di bawah gambar -->
         <a-circle
-          color="#ff6b9d"
+          color="#00e5ff"
           opacity="0.2"
           radius="0.72"
           position="0 0.01 0"
@@ -84,7 +85,7 @@
 
         <!-- Ring dekorasi luar -->
         <a-ring
-          color="#ffb6c1"
+          color="#ffffff"
           opacity="0.15"
           radius-inner="0.78"
           radius-outer="0.85"

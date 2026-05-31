@@ -14,10 +14,10 @@ const DOM = {
   markerHint    : document.getElementById('marker-hint'),
   scene         : document.querySelector('a-scene'),
   marker        : document.querySelector('#rose-marker'),
+  video         : document.querySelector('#rose-vid'),
   audio         : document.querySelector('#bg-music'),
 };
 
-// ── App State ────────────────────────────────
 const state = {
   isPlaying     : false,
   markerVisible : false,

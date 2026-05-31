@@ -16,53 +16,53 @@
   gap: 9px;
   padding: 12px 22px;
   border-radius: 30px;
-  background: rgba(255, 182, 193, 0.92);
+  background: rgba(10, 10, 10, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  color: #3d0020;
+  color: #ffffff;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
   pointer-events: none;
   box-shadow:
-    0 4px 20px rgba(255, 107, 157, 0.35),
-    inset 0 0 0 1.5px rgba(255,255,255,0.35);
+    0 4px 20px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
   transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
 }
 
 #ar-instruction.detected {
-  background: rgba(52, 211, 130, 0.92);
-  color: #003d1a;
+  background: rgba(0, 20, 20, 0.92);
+  color: #00e5ff;
   box-shadow:
-    0 4px 20px rgba(52, 211, 130, 0.4),
-    inset 0 0 0 1.5px rgba(255,255,255,0.35);
+    0 4px 20px rgba(0, 229, 255, 0.2),
+    inset 0 0 0 1px rgba(0, 229, 255, 0.5);
 }
 
 #ar-instruction.playing {
-  background: rgba(139, 92, 246, 0.92);
-  color: #f5f0ff;
+  background: rgba(0, 0, 0, 0.92);
+  color: #ffffff;
   box-shadow:
-    0 4px 20px rgba(139, 92, 246, 0.4),
-    inset 0 0 0 1.5px rgba(255,255,255,0.35);
+    0 4px 20px rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
 
 .dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ff3366;
+  background: #ffffff;
   flex-shrink: 0;
   animation: blink 1.2s ease-in-out infinite;
 }
 
 #ar-instruction.detected .dot {
-  background: #00aa55;
+  background: #00e5ff;
   animation: none;
 }
 
 #ar-instruction.playing .dot {
-  background: #c4b5fd;
+  background: #ffffff;
   animation: blink 0.6s ease-in-out infinite;
 }
 
@@ -79,11 +79,11 @@
   gap: 8px;
   padding: 9px 16px;
   border-radius: 20px;
-  background: rgba(20, 0, 30, 0.8);
+  background: rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 107, 157, 0.35);
-  color: rgba(255, 182, 193, 0.95);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  color: #00e5ff;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -109,7 +109,7 @@
 .music-bars span {
   display: block;
   width: 3px;
-  background: #ff6b9d;
+  background: #00e5ff;
   border-radius: 2px;
   animation: eq 0.8s ease-in-out infinite;
 }
@@ -131,11 +131,11 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: 16px;
-  background: rgba(20, 0, 30, 0.75);
+  background: rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 107, 157, 0.2);
-  color: rgba(255, 182, 193, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a0a0a0;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.03em;
